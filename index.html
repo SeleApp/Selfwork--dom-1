@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esercizio DOM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      line-height: 1.5;
+    }
+
+    .controls {
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>DOM: Paragrafi e Bottoni</h1>
+
+  <div class="controls">
+    <button id="colorBtn">Colori casuali</button>
+    <button id="boldBtn">Grassetto</button>
+    <button id="toggleBtn">Mostra/Nascondi</button>
+  </div>
+
+  <p class="text">Primo paragrafo di esempio.</p>
+  <p class="text">Secondo paragrafo di esempio.</p>
+  <p class="text">Terzo paragrafo di esempio.</p>
+
+  <script>
+    const paragraphs = document.querySelectorAll('.text');
+    const colorBtn = document.getElementById('colorBtn');
+    const boldBtn = document.getElementById('boldBtn');
+    const toggleBtn = document.getElementById('toggleBtn');
+
+    function randomRgb() {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    colorBtn.addEventListener('click', () => {
+      const usedColors = new Set();
+
+      paragraphs.forEach((paragraph) => {
+        let color;
+        do {
+          color = randomRgb();
+        } while (usedColors.has(color));
+
+        usedColors.add(color);
+        paragraph.style.color = color;
+      });
+    });
+
+    boldBtn.addEventListener('click', () => {
+      paragraphs.forEach((paragraph) => {
+        paragraph.style.fontWeight = 'bold';
+      });
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      paragraphs.forEach((paragraph) => {
+        paragraph.classList.toggle('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
